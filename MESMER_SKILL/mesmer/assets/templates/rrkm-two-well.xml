@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<me:mesmer xmlns="http://www.xml-cml.org/schema"
+           xmlns:me="http://www.chem.leeds.ac.uk/mesmer"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <me:title>{{TITLE|Two-well RRKM skeleton}}</me:title>
+
+  <moleculeList>
+    <molecule id="{{WELL_A|WELL_A}}">
+      <propertyList>
+        <property dictRef="me:ZPE"><scalar units="cm-1">{{WELL_A_ZPE|0.0}}</scalar></property>
+        <property dictRef="me:rotConsts"><array units="cm-1">{{WELL_A_ROT|1.0 0.5 0.3}}</array></property>
+        <property dictRef="me:symmetryNumber"><scalar>{{WELL_A_SYM|1}}</scalar></property>
+        <property dictRef="me:vibFreqs"><array units="cm-1">{{WELL_A_FREQS|500 750 1000}}</array></property>
+        <property dictRef="me:MW"><scalar>{{WELL_A_MW|30.0}}</scalar></property>
+        <property dictRef="me:spinMultiplicity"><scalar>{{WELL_A_SPIN|1}}</scalar></property>
+        <property dictRef="me:sigma"><scalar>{{SIGMA|3.8}}</scalar></property>
+        <property dictRef="me:epsilon"><scalar>{{EPSILON|150.0}}</scalar></property>
+      </propertyList>
+      <me:energyTransferModel xsi:type="me:ExponentialDown">
+        <me:deltaEDown units="cm-1">{{DELTA_E_DOWN|200.0}}</me:deltaEDown>
+      </me:energyTransferModel>
+      <me:DOSCMethod xsi:type="me:QMRotors"/>
+    </molecule>
+
+    <molecule id="{{WELL_B|WELL_B}}">
+      <propertyList>
+        <property dictRef="me:ZPE"><scalar units="cm-1">{{WELL_B_ZPE|-500.0}}</scalar></property>
+        <property dictRef="me:rotConsts"><array units="cm-1">{{WELL_B_ROT|1.1 0.4 0.25}}</array></property>
+        <property dictRef="me:symmetryNumber"><scalar>{{WELL_B_SYM|1}}</scalar></property>
+        <property dictRef="me:vibFreqs"><array units="cm-1">{{WELL_B_FREQS|450 700 980}}</array></property>
+        <property dictRef="me:MW"><scalar>{{WELL_B_MW|30.0}}</scalar></property>
+        <property dictRef="me:spinMultiplicity"><scalar>{{WELL_B_SPIN|1}}</scalar></property>
+        <property dictRef="me:sigma"><scalar>{{SIGMA|3.8}}</scalar></property>
+        <property dictRef="me:epsilon"><scalar>{{EPSILON|150.0}}</scalar></property>
+      </propertyList>
+      <me:energyTransferModel xsi:type="me:ExponentialDown">
+        <me:deltaEDown units="cm-1">{{DELTA_E_DOWN|200.0}}</me:deltaEDown>
+      </me:energyTransferModel>
+      <me:DOSCMethod xsi:type="me:QMRotors"/>
+    </molecule>
+
+    <molecule id="{{TS_AB|TS_A_B}}">
+      <propertyList>
+        <property dictRef="me:ZPE"><scalar units="cm-1">{{TS_AB_ZPE|5000.0}}</scalar></property>
+        <property dictRef="me:rotConsts"><array units="cm-1">{{TS_AB_ROT|1.0 0.45 0.28}}</array></property>
+        <property dictRef="me:vibFreqs"><array units="cm-1">{{TS_AB_FREQS|400 800}}</array></property>
+        <property dictRef="me:MW"><scalar>{{TS_AB_MW|30.0}}</scalar></property>
+        <property dictRef="me:spinMultiplicity"><scalar>{{TS_AB_SPIN|1}}</scalar></property>
+      </propertyList>
+      <me:DOSCMethod xsi:type="me:QMRotors"/>
+    </molecule>
+
+    <molecule id="{{SINK|PRODUCT_SINK}}"/>
+    <molecule id="{{BATH_GAS|N2}}"/>
+  </moleculeList>
+
+  <reactionList>
+    <reaction id="{{R_ISOM|R1}}">
+      <reactant><molecule ref="{{WELL_A|WELL_A}}" me:type="modelled"/></reactant>
+      <product><molecule ref="{{WELL_B|WELL_B}}" me:type="modelled"/></product>
+      <me:MCRCMethod name="RRKM"/>
+      <me:transitionState>
+        <molecule ref="{{TS_AB|TS_A_B}}" me:type="transitionState"/>
+      </me:transitionState>
+    </reaction>
+
+    <reaction id="{{R_LOSS|R2}}">
+      <reactant><molecule ref="{{WELL_B|WELL_B}}" me:type="modelled"/></reactant>
+      <product><molecule ref="{{SINK|PRODUCT_SINK}}" me:type="sink"/></product>
+      <me:MCRCMethod name="RRKM"/>
+      <me:transitionState>
+        <molecule ref="{{TS_LOSS|TS_A_B}}" me:type="transitionState"/>
+      </me:transitionState>
+    </reaction>
+  </reactionList>
+
+  <me:conditions>
+    <me:bathGas>{{BATH_GAS|N2}}</me:bathGas>
+    <me:PTs>
+      <me:PTpair units="{{P_UNITS|Torr}}" P="{{P1|760}}" T="{{T1|298.15}}"/>
+      <me:PTpair units="{{P_UNITS|Torr}}" P="{{P2|760}}" T="{{T2|350}}"/>
+    </me:PTs>
+  </me:conditions>
+
+  <me:modelParameters>
+    <me:grainSize units="cm-1">{{GRAIN_SIZE|100}}</me:grainSize>
+    <me:energyAboveTheTopHill>{{ENERGY_ABOVE_TOP_HILL|50}}</me:energyAboveTheTopHill>
+  </me:modelParameters>
+
+  <me:control>
+    <me:calcMethod name="simpleCalc"/>
+    <me:testDOS/>
+    <me:testMicroRates/>
+    <me:printSpeciesProfile/>
+    <me:printSinkFluxes/>
+  </me:control>
+</me:mesmer>

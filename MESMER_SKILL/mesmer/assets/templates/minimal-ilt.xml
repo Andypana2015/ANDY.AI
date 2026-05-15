@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<me:mesmer xmlns="http://www.xml-cml.org/schema"
+           xmlns:me="http://www.chem.leeds.ac.uk/mesmer"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <me:title>{{TITLE|Minimal ILT association}}</me:title>
+
+  <moleculeList>
+    <molecule id="{{EXCESS|A}}"/>
+    <molecule id="{{DEFICIENT|B}}"/>
+    <molecule id="{{BATH_GAS|N2}}"/>
+    <molecule id="{{WELL|AB}}">
+      <propertyList>
+        <property dictRef="me:ZPE"><scalar units="cm-1">{{WELL_ZPE|0.0}}</scalar></property>
+        <property dictRef="me:rotConsts"><array units="cm-1">{{WELL_ROT|1.0 0.5 0.3}}</array></property>
+        <property dictRef="me:symmetryNumber"><scalar>{{WELL_SYM|1}}</scalar></property>
+        <property dictRef="me:vibFreqs"><array units="cm-1">{{WELL_FREQS|500 750 1000}}</array></property>
+        <property dictRef="me:MW"><scalar>{{WELL_MW|30.0}}</scalar></property>
+        <property dictRef="me:spinMultiplicity"><scalar>{{WELL_SPIN|1}}</scalar></property>
+        <property dictRef="me:sigma"><scalar>{{SIGMA|3.8}}</scalar></property>
+        <property dictRef="me:epsilon"><scalar>{{EPSILON|150.0}}</scalar></property>
+      </propertyList>
+      <me:energyTransferModel xsi:type="me:ExponentialDown">
+        <me:deltaEDown units="cm-1">{{DELTA_E_DOWN|200.0}}</me:deltaEDown>
+      </me:energyTransferModel>
+      <me:DOSCMethod xsi:type="me:QMRotors"/>
+    </molecule>
+  </moleculeList>
+
+  <reactionList>
+    <reaction id="{{REACTION_ID|R1}}" reversible="true">
+      <reactant><molecule ref="{{EXCESS|A}}" role="excessReactant"/></reactant>
+      <reactant><molecule ref="{{DEFICIENT|B}}" role="deficientReactant"/></reactant>
+      <product><molecule ref="{{WELL|AB}}" role="modelled"/></product>
+      <me:MCRCMethod xsi:type="me:MesmerILT">
+        <me:preExponential units="cm3molecule-1s-1">{{A_INF|1.0e-10}}</me:preExponential>
+        <me:activationEnergy units="kJ/mol">{{EA|0.0}}</me:activationEnergy>
+        <me:nInfinity>{{N_INF|0.0}}</me:nInfinity>
+      </me:MCRCMethod>
+      <me:excessReactantConc>{{EXCESS_CONC|1.0e14}}</me:excessReactantConc>
+    </reaction>
+  </reactionList>
+
+  <me:conditions>
+    <me:bathGas>{{BATH_GAS|N2}}</me:bathGas>
+    <me:PTs>
+      <me:PTpair units="{{P_UNITS|Torr}}" P="{{PRESSURE|760}}" T="{{TEMPERATURE|298.15}}"/>
+    </me:PTs>
+  </me:conditions>
+
+  <me:modelParameters>
+    <me:grainSize units="cm-1">{{GRAIN_SIZE|100}}</me:grainSize>
+    <me:energyAboveTheTopHill>{{ENERGY_ABOVE_TOP_HILL|50}}</me:energyAboveTheTopHill>
+  </me:modelParameters>
+
+  <me:control>
+    <me:diagramEnergyOffset>0</me:diagramEnergyOffset>
+  </me:control>
+</me:mesmer>

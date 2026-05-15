@@ -1,0 +1,4 @@
+interface:
+  display_name: "MESMER"
+  short_description: "MESMER XML, runs, and kinetics workflows"
+  default_prompt: "Use the MESMER skill to draft XML inputs, run MESMER, validate files, and summarize pressure-dependent kinetics outputs."
