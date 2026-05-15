@@ -1,0 +1,4 @@
+interface:
+  display_name: "ORCA"
+  short_description: "ORCA input, OPI, and run workflows"
+  default_prompt: "Use the ORCA skill to draft, run, debug, and parse ORCA quantum chemistry calculations."

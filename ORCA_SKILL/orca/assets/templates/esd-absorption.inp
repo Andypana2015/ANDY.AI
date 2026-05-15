@@ -1,0 +1,17 @@
+! {{METHOD|B3LYP}} {{BASIS|def2-SVP}} TightSCF ESD(ABS)
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%tddft
+  NRoots {{NROOTS|5}}
+  IRoot {{IROOT|1}}
+end
+
+%esd
+  GSHessian "{{GS_HESSIAN|GS.hess}}"
+  ESHessian "{{ES_HESSIAN|S1.hess}}"
+  DoHT {{DOHT|true}}
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|GS_opt.xyz}}

@@ -1,0 +1,5 @@
+! GOAT {{METHOD|GFN2-XTB}} PAL{{PAL_SHORT|8}}
+
+%maxcore {{MAXCORE|3000}}
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|molecule.xyz}}

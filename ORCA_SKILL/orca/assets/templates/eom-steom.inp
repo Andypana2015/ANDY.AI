@@ -1,0 +1,19 @@
+! {{CC_METHOD|STEOM-DLPNO-CCSD}} {{BASIS|def2-TZVP}} {{AUX_C|def2-TZVP/C}} {{AUX_J|def2/J}} TightSCF
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|5000}}
+
+%mdci
+  NRoots {{NROOTS|6}}
+  DoRootWise true
+  OThresh 0.005
+  VThresh 0.005
+  TCutPNOSingles 1e-11
+  NDAV 400
+  DoStoreSTEOM true
+  DoSimpleDens false
+  AddL2Term true
+  DTol 1e-5
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|molecule.xyz}}

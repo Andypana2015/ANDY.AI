@@ -1,0 +1,6 @@
+! {{METHOD|wB97M-V}} {{BASIS|def2-TZVPP}} {{AUX_J|def2/J}} RIJCOSX TightSCF Grid5 FinalGrid6
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|opt.xyz}}

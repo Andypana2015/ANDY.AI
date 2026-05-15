@@ -1,0 +1,18 @@
+! {{MR_METHOD|NEVPT2}} {{BASIS|def2-SVP}} TightSCF
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|5000}}
+
+%casscf
+  nel {{ACTIVE_ELECTRONS|6}}
+  norb {{ACTIVE_ORBITALS|6}}
+  mult {{CAS_MULT|1}}
+  nroots {{NROOTS|3}}
+  # PTMethod SC_NEVPT2
+  # PTMethod FIC_NEVPT2
+  # PTSettings
+  #   PrintLevel 1
+  # end
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|molecule.xyz}}

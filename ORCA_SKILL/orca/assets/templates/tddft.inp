@@ -1,0 +1,12 @@
+! {{METHOD|B3LYP}} {{DISPERSION|D4}} {{BASIS|def2-TZVP}} {{AUX_J|def2/J}} RIJCOSX TightSCF {{TASK|}}
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%tddft
+  NRoots {{NROOTS|10}}
+  # IRoot {{IROOT|1}}
+  # SF true
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|opt.xyz}}

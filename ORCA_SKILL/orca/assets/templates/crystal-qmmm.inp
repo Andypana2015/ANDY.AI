@@ -1,0 +1,15 @@
+! {{CRYSTAL_METHOD|MOL-CRYSTAL-QMMM}}
+! {{METHOD|PBE}} {{BASIS|def2-SVP}} Opt NumFreq
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%qmmm
+  NUnitCellAtoms {{NUNITCELLATOMS|13}}
+  QMAtoms {{QM_ATOMS|{221:233}}} end
+  ActiveAtoms {{ACTIVE_ATOMS|{221:233}}} end
+  # Conv_Charges false
+  # ORCAFFFilename "firstjob.convCharges.ORCAFF.prms"
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|supercell.xyz}}

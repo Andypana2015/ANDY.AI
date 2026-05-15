@@ -1,0 +1,11 @@
+! {{METHOD|GFN2-XTB}} ALPB({{SOLVENT|water}}) {{DOCK_LEVEL|}}
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|3000}}
+
+%solvator
+  NSolv {{NSOLV|10}}
+  # SolventFile "{{SOLVENT_FILE|solvent.xyz}}"
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|solute.xyz}}

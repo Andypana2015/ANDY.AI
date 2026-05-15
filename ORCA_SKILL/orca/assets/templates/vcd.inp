@@ -1,0 +1,10 @@
+! Freq {{METHOD|B3LYP}} {{DISPERSION|D4}} {{BASIS|def2-TZVPP}} CPCM({{SOLVENT|chloroform}})
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%freq
+  DoVCD true
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|opt_same_level.xyz}}

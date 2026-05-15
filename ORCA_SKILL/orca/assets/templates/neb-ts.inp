@@ -1,0 +1,17 @@
+! {{METHOD|PBEh-3c}} NEB-TS FREQ
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%neb
+  NEB_END_XYZFILE "{{PRODUCT_XYZ|product.xyz}}"
+  # NEB_TS_XYZFILE "{{TS_GUESS_XYZ|guessTS.xyz}}"
+  # PreOpt true
+end
+
+# Optional for difficult TS optimizations:
+# %geom
+#   Calc_Hess true
+# end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|reactant.xyz}}

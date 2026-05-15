@@ -1,0 +1,6 @@
+! {{METHOD|B3LYP}} {{DISPERSION|D4}} {{BASIS|def2-TZVP}} {{AUX_J|def2/J}} RIJCOSX TightSCF Grid5 FinalGrid6 Opt Freq
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|molecule.xyz}}

@@ -1,0 +1,10 @@
+! DLPNO-CCSD(T) {{BASIS|def2-TZVPP}} {{AUX_C|def2-TZVPP/C}} {{AUX_J|def2/J}} RIJCOSX TightSCF {{PNO|TightPNO}}
+
+%pal nprocs {{NPROCS|16}} end
+%maxcore {{MAXCORE|5000}}
+
+%mdci
+  MaxIter 100
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|opt.xyz}}

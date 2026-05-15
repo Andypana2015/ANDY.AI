@@ -1,0 +1,13 @@
+! QM/QM2 {{METHOD|wB97X-D3}} {{BASIS|def2-TZVP}}
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|4000}}
+
+%qmmm
+  QM2CustomMethod "{{QM2_METHOD|PBE D3BJ def2-SVP}}"
+  QMAtoms {{QM_ATOMS|{2:3} {6:13}}} end
+  # For QM/XTB use: QMCoreAtoms {7 12} end
+  # For additive QMMM add: ORCAFFFilename "system.ORCAFF.prms"
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|system.xyz}}

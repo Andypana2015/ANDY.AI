@@ -1,0 +1,10 @@
+! DOCKER({{METHOD|GFN2-XTB}})
+
+%pal nprocs {{NPROCS|8}} end
+%maxcore {{MAXCORE|3000}}
+
+%docker
+  Guest "{{GUEST_XYZ|guest.xyz}}"
+end
+
+* xyzfile {{CHARGE|0}} {{MULT|1}} {{XYZ|host.xyz}}
