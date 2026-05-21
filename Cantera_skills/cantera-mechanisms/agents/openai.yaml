@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cantera Mechanisms"
+  short_description: "Build and validate Cantera mechanisms"
+  default_prompt: "Use $cantera-mechanisms to create and validate a Cantera reaction mechanism in Python."
