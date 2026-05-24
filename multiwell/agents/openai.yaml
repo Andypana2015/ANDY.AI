@@ -1,0 +1,4 @@
+interface:
+  display_name: "MultiWell"
+  short_description: "Run, audit, and interpret MultiWell master-equation kinetics."
+  default_prompt: "Use $multiwell to build, validate, run, or interpret MultiWell/Densum master-equation kinetics inputs and outputs."
